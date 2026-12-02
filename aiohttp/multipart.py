@@ -774,7 +774,7 @@ class MultipartReader:
             raise ValueError(f"Invalid boundary {chunk!r}, expected {self._boundary!r}")
 
     async def _read_headers(self) -> "CIMultiDictProxy[str]":
-        lines = [b""]
+        lines: List[bytes] = []
         while True:
             chunk = await self._content.readline()
             chunk = chunk.strip()
